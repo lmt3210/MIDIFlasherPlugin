@@ -6,7 +6,7 @@
 // This software is provided 'as-is', without any express or implied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software. Permission is granted to anyone to
-// use this software for any purpose, including commercial applications, and to
+// use this software for any purpose, including commercial applications, and
 // to alter it and redistribute it freely, subject to 
 // the following restrictions:
 //
@@ -26,18 +26,15 @@
 #include <vector>
 #include <os/log.h>
 
+#include "Shared.h"
 #include "LTMidi.h"
 
 #define LT_NO_COCOA
 #include "LTLog.h"
 
-#define kMIDIFlasherVersion 0x010006
+#define kMIDIFlasherVersion 0x010007
 
-// Custom properties IDs must be 64000 or greater
-// See AudioUnit/AudioUnitProperties.h for a list of
-// Apple-defined standard properties
-#define kAudioUnitCustomPropertyUICB 64056
-
+// MIDI messages
 typedef struct LTMIDIMessageInfoStruct
 {
     UInt8 status;
@@ -104,8 +101,8 @@ public:
     virtual AUElement *CreateElement(AudioUnitScope scope,
                                      AudioUnitElement element);
     virtual OSStatus GetParameterInfo(AudioUnitScope inScope,
-        AudioUnitParameterID inParameterID,
-        AudioUnitParameterInfo &outParameterInfo);
+                                      AudioUnitParameterID inParameterID,
+                                      AudioUnitParameterInfo &outParameterInfo);
     virtual OSStatus GetPropertyInfo(AudioUnitPropertyID inID,
                                      AudioUnitScope inScope,
                                      AudioUnitElement inElement,
@@ -120,7 +117,7 @@ public:
                                  AudioUnitElement inElement,
                                  const void *inData,
                                  UInt32 inDataSize);
-                                                        
+
     OSStatus HandleMidiEvent(UInt8 status, UInt8 channel, UInt8 data1, 
                              UInt8 data2, UInt32 inStartFrame);
 

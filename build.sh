@@ -14,4 +14,5 @@ xcodebuild -project MIDIFlasher.xcodeproj clean 2>&1 | tee -a make.log
 xcodebuild -project MIDIFlasher.xcodeproj \
     -scheme "MIDIFlasher" build 2>&1 | tee -a make.log
 cp -a ${PRODUCTS_DIR} ./MIDIFlasher.xcarchive
+rm -rf /Users/Larry/Library/Developer/Xcode/DerivedData/MIDIFlasher*
 

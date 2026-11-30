@@ -6,7 +6,7 @@
 // This software is provided 'as-is', without any express or implied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software. Permission is granted to anyone to
-// use this software for any purpose, including commercial applications, and to
+// use this software for any purpose, including commercial applications, and
 // to alter it and redistribute it freely, subject to 
 // the following restrictions:
 //
@@ -24,12 +24,15 @@
 #import <AudioUnit/AudioUnit.h>
 #import <AudioToolbox/AudioToolbox.h>
 
+#import "Shared.h"
 #import "LTLog.h"
 #import "LTMidi.h"
 #import "LTColors.h"
 
 #define kMaximumEvents (1024 * 100)
-#define kAudioUnitCustomPropertyUICB 64056
+
+const Float32 kMIDIFlasherXIBWidth = 300.0;
+const Float32 kMIDIFlasherXIBHeight = 250.0;
 
 struct LTMIDIControlFlasher
 {
@@ -60,20 +63,16 @@ struct LTMIDIControlFlasher
     
     // Main window
     NSView *mView;
-
+    
     // Menus
     NSMenu *mContextMenu;
-    
-    // Buttons
-    NSButton *mPlusButton;
-    NSButton *mMinusButton;
     
     // Other windows
     NSWindow *mHelpWindow;
     NSWindow *mAboutBox;
     
     // Other members
-    bool mWindowSet;
+    bool mViewSet;
     AudioUnit mAU;
     struct LTMIDIControlFlasher mMIDIControl;
     NSTimer *mMonitorTimer;

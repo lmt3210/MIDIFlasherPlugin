@@ -6,7 +6,7 @@
 // This software is provided 'as-is', without any express or implied
 // warranty. In no event will the authors be held liable for any damages
 // arising from the use of this software. Permission is granted to anyone to
-// use this software for any purpose, including commercial applications, and to
+// use this software for any purpose, including commercial applications, and
 // to alter it and redistribute it freely, subject to 
 // the following restrictions:
 //
@@ -22,9 +22,10 @@
 
 #include "MIDIFlasher.h"
 
+// #define LT_AU_DEBUG
 
 void MIDIOutputCallbackHelper::AddMIDIEvent(UInt8 status, UInt8 channel,
-                                            UInt8 data1, UInt8 data2, 
+                                            UInt8 data1, UInt8 data2,
                                             UInt32 inStartFrame) 
 {
     LTMIDIMessageInfoStruct info =
@@ -111,27 +112,47 @@ MIDIFlasher::MIDIFlasher(AudioUnit inComponentInstance)
 {
     mLog = os_log_create("com.larrymtaylor.au.MIDIFlasher", "AU");
 
+#ifdef LT_AU_DEBUG
     os_log_with_type(mLog, OS_LOG_TYPE_INFO, "MIDIFlasher::MIDIFlasher");
+#endif
 
     CreateElements();
 }
 
 MIDIFlasher::~MIDIFlasher()
 {
+#ifdef LT_AU_DEBUG
     os_log_with_type(mLog, OS_LOG_TYPE_INFO, "MIDIFlasher::~MIDIFlasher");
+#endif
 }
 
 void MIDIFlasher::Cleanup()
 {
+#ifdef LT_AU_DEBUG
+    os_log_with_type(mLog, OS_LOG_TYPE_INFO, "MIDIFlasher::Cleanup");
+#endif
 }
 
 OSStatus MIDIFlasher::Initialize()
 { 
+#ifdef LT_AU_DEBUG
     os_log_with_type(mLog, OS_LOG_TYPE_INFO, "MIDIFlasher::Initialize");
+#endif
 
-    AUMonotimbralInstrumentBase::Initialize();
+    OSStatus result = AUMonotimbralInstrumentBase::Initialize();
 
-    return noErr;
+#ifdef LT_AU_DEBUG
+    if (result == noErr)
+    {
+        char str1[LT_AU_MESSAGE_LENGTH] = { 0 };
+        statusToString(result, str1);
+        os_log_with_type(mLog, OS_LOG_TYPE_INFO,
+                         "MIDIFlasher: AUMonotimbralInstrumentBase::"
+                         "Initialized returned %{public}s", str1);
+    }
+#endif
+
+    return result;
 }
 
 AUElement *MIDIFlasher::CreateElement(AudioUnitScope scope,
@@ -140,18 +161,24 @@ AUElement *MIDIFlasher::CreateElement(AudioUnitScope scope,
     switch (scope)
     {
         case kAudioUnitScope_Group:
+#ifdef LT_AU_DEBUG
             os_log_with_type(mLog, OS_LOG_TYPE_INFO,
                 "MIDIFlasher::CreateElement kAudioUnitScope_Group");
+#endif
             return new SynthGroupElement(this, element, new MidiControls);
             break;
         case kAudioUnitScope_Part:
+#ifdef LT_AU_DEBUG
             os_log_with_type(mLog, OS_LOG_TYPE_INFO,
                 "MIDIFlasher::CreateElement kAudioUnitScope_Part");
+#endif
             return new SynthPartElement(this, element);
             break;
         default:
+#ifdef LT_AU_DEBUG
             os_log_with_type(mLog, OS_LOG_TYPE_INFO,
                 "MIDIFlasher::CreateElement default");
+#endif
             return AUBase::CreateElement(scope, element);
             break;
     }
@@ -161,13 +188,36 @@ OSStatus MIDIFlasher::GetParameterInfo(AudioUnitScope inScope,
     AudioUnitParameterID inParameterID,
     AudioUnitParameterInfo &outParameterInfo)
 {
-    char str[LT_AU_MESSAGE_LENGTH] = { 0 };
-    parameterIDToString(inParameterID, str);
+    OSStatus status = kAudioUnitErr_InvalidParameter;
+    
+    if (inScope == kAudioUnitScope_Global)
+    {
+        outParameterInfo.flags = kAudioUnitParameterFlag_IsWritable |
+                                 kAudioUnitParameterFlag_IsReadable;
+        
+        switch (inParameterID)
+        {
+            default:
+                status = kAudioUnitErr_InvalidParameter;
+                break;
+        }
+    }
+    else
+    {
+        status = kAudioUnitErr_InvalidScope;
+    }
+    
+#ifdef LT_AU_DEBUG
+    char str1[LT_AU_MESSAGE_LENGTH] = { 0 };
+    char str2[LT_AU_MESSAGE_LENGTH] = { 0 };
+    parameterIDToString(inParameterID, str1);
+    statusToString(status, str2);
     os_log_with_type(mLog, OS_LOG_TYPE_INFO,
-        "MIDIFlasher::GetParameterInfo ID = %{public}s, "
-        "returning kAudioUnitErr_InvalidParameter", str);
+                     "MIDIFlasher::GetParameterInfo ID = %{public}s, "
+                     "returning %{public}s", str1, str2);
+#endif
 
-    return kAudioUnitErr_InvalidParameter;
+    return status;
 }
 
 OSStatus MIDIFlasher::GetPropertyInfo(AudioUnitPropertyID inID,
@@ -207,13 +257,15 @@ OSStatus MIDIFlasher::GetPropertyInfo(AudioUnitPropertyID inID,
         status = kAudioUnitErr_InvalidScope;
     }
 
+#ifdef LT_AU_DEBUG
     char str1[LT_AU_MESSAGE_LENGTH] = { 0 };
     char str2[LT_AU_MESSAGE_LENGTH] = { 0 };
     parameterIDToString(inID, str1);
     statusToString(status, str2);
     os_log_with_type(mLog, OS_LOG_TYPE_INFO,
-                    "MIDIFlasher::GetPropertyInfo ID = %{public}s, "
-                    "returning %{public}s", str1, str2);
+                     "MIDIFlasher::GetPropertyInfo ID = %{public}s, "
+                     "returning %{public}s", str1, str2);
+#endif
 
     return status;
 }
@@ -275,13 +327,15 @@ OSStatus MIDIFlasher::GetProperty(AudioUnitPropertyID inID,
         status = kAudioUnitErr_InvalidScope;
     }
 
+#ifdef LT_AU_DEBUG
     char str1[LT_AU_MESSAGE_LENGTH] = { 0 };
     char str2[LT_AU_MESSAGE_LENGTH] = { 0 };
     parameterIDToString(inID, str1);
     statusToString(status, str2);
     os_log_with_type(mLog, OS_LOG_TYPE_INFO,
-                    "MIDIFlasher::GetProperty ID = %{public}s, "
-                    "returning %{public}s", str1, str2);
+                     "MIDIFlasher::GetProperty ID = %{public}s, "
+                     "returning %{public}s", str1, str2);
+#endif
 
     return status;
 }
@@ -333,13 +387,15 @@ OSStatus MIDIFlasher::SetProperty(AudioUnitPropertyID inID,
         status = kAudioUnitErr_InvalidScope;
     }
 
+#ifdef LT_AU_DEBUG
     char str1[LT_AU_MESSAGE_LENGTH] = { 0 };
     char str2[LT_AU_MESSAGE_LENGTH] = { 0 };
     parameterIDToString(inID, str1);
     statusToString(status, str2);
     os_log_with_type(mLog, OS_LOG_TYPE_INFO,
-                    "MIDIFlasher::SetProperty ID = %{public}s, "
-                    "returning %{public}s", str1, str2);
+                     "MIDIFlasher::SetProperty ID = %{public}s, "
+                     "returning %{public}s", str1, str2);
+#endif
 
     return status;
 }

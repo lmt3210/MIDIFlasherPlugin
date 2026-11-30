@@ -11,6 +11,8 @@
 		2BF5267B1C4EF8F000F7FFCB /* CAHostTimeBase.h in Headers */ = {isa = PBXBuildFile; fileRef = 2BF526771C4EF8F000F7FFCB /* CAHostTimeBase.h */; };
 		2BF5268B1C617D4800F7FFCB /* AUMIDIDefs.h in Headers */ = {isa = PBXBuildFile; fileRef = 593357D7107BBE9200693A4E /* AUMIDIDefs.h */; };
 		463852E62D8B1CFD001302A4 /* LTColors.h in Headers */ = {isa = PBXBuildFile; fileRef = 463852E52D8B1CFD001302A4 /* LTColors.h */; };
+		4672B09F30ADCC4A0015A7F4 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A919E53A088DCA5A008B8742 /* AudioToolbox.framework */; };
+		4672B0A030ADCC520015A7F4 /* AudioUnit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 929067A9061260B00065C650 /* AudioUnit.framework */; };
 		4678902B2E65AE3400CD88D5 /* Credits.html in Resources */ = {isa = PBXBuildFile; fileRef = 467890282E65AE3400CD88D5 /* Credits.html */; };
 		4678902C2E65AE3400CD88D5 /* ThreeLines.png in Resources */ = {isa = PBXBuildFile; fileRef = 4678902A2E65AE3400CD88D5 /* ThreeLines.png */; };
 		4678902D2E65AE3400CD88D5 /* Help.html in Resources */ = {isa = PBXBuildFile; fileRef = 467890292E65AE3400CD88D5 /* Help.html */; };
@@ -18,6 +20,7 @@
 		467890362E679C2900CD88D5 /* LTCAConstants.h in Headers */ = {isa = PBXBuildFile; fileRef = 467890352E679C2900CD88D5 /* LTCAConstants.h */; };
 		467890372E679C2900CD88D5 /* LTCAConstants.h in Headers */ = {isa = PBXBuildFile; fileRef = 467890352E679C2900CD88D5 /* LTCAConstants.h */; };
 		467948432D9C0661006A2540 /* LTLog.h in Headers */ = {isa = PBXBuildFile; fileRef = 467948422D9C0661006A2540 /* LTLog.h */; };
+		46A6EF8730BC37810081B466 /* Shared.h in Headers */ = {isa = PBXBuildFile; fileRef = 46A6EF8630BC37750081B466 /* Shared.h */; };
 		46D4A24B2E51295300025A5E /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 46F82DC82D762E2F00718BF8 /* Cocoa.framework */; };
 		46D4A24D2E51297C00025A5E /* AudioUnit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 46D4A24C2E51297C00025A5E /* AudioUnit.framework */; };
 		46DCC57A2D7A5882001786B3 /* LTMidi.h in Headers */ = {isa = PBXBuildFile; fileRef = 46F82DE72D77881300718BF8 /* LTMidi.h */; };
@@ -211,13 +214,13 @@
 		2BF526771C4EF8F000F7FFCB /* CAHostTimeBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CAHostTimeBase.h; sourceTree = "<group>"; };
 		304FE91212C2B3C600DCE7DF /* AUPlugInDispatch.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AUPlugInDispatch.cpp; sourceTree = "<group>"; };
 		304FE91312C2B3C600DCE7DF /* AUPlugInDispatch.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AUPlugInDispatch.h; sourceTree = "<group>"; };
-		4615C2662D8DB91800F321BD /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		463852E52D8B1CFD001302A4 /* LTColors.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = LTColors.h; path = ../LTCommon/LTColors.h; sourceTree = SOURCE_ROOT; };
 		467890282E65AE3400CD88D5 /* Credits.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = Credits.html; sourceTree = "<group>"; };
 		467890292E65AE3400CD88D5 /* Help.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = Help.html; sourceTree = "<group>"; };
 		4678902A2E65AE3400CD88D5 /* ThreeLines.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ThreeLines.png; sourceTree = "<group>"; };
 		467890352E679C2900CD88D5 /* LTCAConstants.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = LTCAConstants.h; path = ../LTCommon/LTCAConstants.h; sourceTree = SOURCE_ROOT; };
 		467948422D9C0661006A2540 /* LTLog.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = LTLog.h; path = ../LTCommon/LTLog.h; sourceTree = SOURCE_ROOT; };
+		46A6EF8630BC37750081B466 /* Shared.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Shared.h; sourceTree = "<group>"; };
 		46D4A24C2E51297C00025A5E /* AudioUnit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioUnit.framework; path = System/Library/Frameworks/AudioUnit.framework; sourceTree = SDKROOT; };
 		46E5CF902BD9230F00ED8584 /* CADebugMacros.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = CADebugMacros.cpp; sourceTree = "<group>"; };
 		46E5CF912BD9230F00ED8584 /* CADebugMacros.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CADebugMacros.h; sourceTree = "<group>"; };
@@ -389,7 +392,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				46D4A24D2E51297C00025A5E /* AudioUnit.framework in Frameworks */,
+				4672B0A030ADCC520015A7F4 /* AudioUnit.framework in Frameworks */,
 				46F82DC92D762E2F00718BF8 /* Cocoa.framework in Frameworks */,
+				4672B09F30ADCC4A0015A7F4 /* AudioToolbox.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -448,6 +453,7 @@
 		08FB77ADFE841716C02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
+				46A6EF8530BC37120081B466 /* Shared */,
 				46B4F5FE2D761AAB0010788E /* AUSource */,
 				46F82DAE2D76283900718BF8 /* CocoaUI */,
 				46F82DE52D7787DC00718BF8 /* Common */,
@@ -470,9 +476,17 @@
 			isa = PBXGroup;
 			children = (
 				46D4A24C2E51297C00025A5E /* AudioUnit.framework */,
-				4615C2662D8DB91800F321BD /* WebKit.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		46A6EF8530BC37120081B466 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				46A6EF8630BC37750081B466 /* Shared.h */,
+			);
+			name = Shared;
+			path = Source/Shared;
 			sourceTree = "<group>";
 		};
 		46B4F5FE2D761AAB0010788E /* AUSource */ = {
@@ -802,6 +816,7 @@
 				46E5CF952BD9230F00ED8584 /* CADebugMacros.h in Headers */,
 				4CC305770BD6DEBC008E97BD /* CAAUMIDIMap.h in Headers */,
 				46E5D0892BD923BF00ED8584 /* CASpectralProcessor.h in Headers */,
+				46A6EF8730BC37810081B466 /* Shared.h in Headers */,
 				46E5D0032BD923BE00ED8584 /* CACFNumber.h in Headers */,
 				4CC305780BD6DEBC008E97BD /* CAAUMIDIMapManager.h in Headers */,
 				A90305540D9B38B30041311E /* AUBaseHelper.h in Headers */,
@@ -1128,7 +1143,7 @@
 				INSTALL_PATH = Products;
 				LIBRARY_STYLE = BUNDLE;
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.7;
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_CFLAGS = "$(OTHER_CFLAGS)";
 				OTHER_CODE_SIGN_FLAGS = "--verbose";
