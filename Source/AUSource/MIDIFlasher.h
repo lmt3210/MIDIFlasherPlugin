@@ -32,7 +32,7 @@
 #define LT_NO_COCOA
 #include "LTLog.h"
 
-#define kMIDIFlasherVersion 0x010007
+#define kMIDIFlasherVersion 0x010008
 
 // MIDI messages
 typedef struct LTMIDIMessageInfoStruct
